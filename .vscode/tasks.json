@@ -1,0 +1,32 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Kill QEMU",
+            "type": "shell",
+            "command": "pkill -f 'qemu-system-riscv64.*bios.*sbi' || true",
+            "presentation": {
+                "echo": false,
+                "reveal": "never",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": false,
+                "clear": true,
+                "close": true
+            }
+        },
+        {
+            "label": "Start QEMU GDB Server",
+            "type": "shell",
+            "command": "setsid qemu-system-riscv64 -machine virt -cpu rv64 -m 128M -nographic -bios ${workspaceFolder}/build/sbi/sbi.bin -device loader,file=${workspaceFolder}/build/kernel/kernel.elf,addr=0x80200000 -s -S &\nsleep 1",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": false,
+                "clear": true
+            }
+        }
+    ]
+}

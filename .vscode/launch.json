@@ -1,0 +1,97 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "bios",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/sbi/sbi.elf",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "gdb-multiarch",
+            "miDebuggerServerAddress": "localhost:1234",
+            "stopAtEntry": true,
+            "externalConsole": false,
+            "preLaunchTask": "Start QEMU GDB Server",
+            "postDebugTask": "Kill QEMU",
+            "setupCommands": [
+                {
+                    "description": "设置架构为RISC-V 64位",
+                    "text": "set architecture riscv:rv64",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "允许设置未解析的断点",
+                    "text": "set breakpoint pending on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "在_start函数设置断点",
+                    "text": "break _start",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "为gdb启用整齐打印",
+                    "text": "set print pretty on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "启用源码和汇编混合显示",
+                    "text": "set disassemble-next-line on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "每次停下时自动显示当前汇编指令",
+                    "text": "display/i $pc",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "kernel",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/kernel/kernel.elf",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "gdb-multiarch",
+            "miDebuggerServerAddress": "localhost:1234",
+            "stopAtEntry": true,
+            "externalConsole": false,
+            "preLaunchTask": "Start QEMU GDB Server",
+            "postDebugTask": "Kill QEMU",
+            "setupCommands": [
+                {
+                    "description": "设置架构为RISC-V 64位",
+                    "text": "set architecture riscv:rv64",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "允许设置未解析的断点",
+                    "text": "set breakpoint pending on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "在_start函数设置断点",
+                    "text": "break _start",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "为gdb启用整齐打印",
+                    "text": "set print pretty on",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "启用源码和汇编混合显示",
+                    "text": "set disassemble-next-line auto",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "每次停下时自动显示当前汇编指令",
+                    "text": "display/i $pc",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}
